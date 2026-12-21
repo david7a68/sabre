@@ -49,14 +49,10 @@ fn main() {
             ("wgpu", Level::WARN),
         ]);
 
-    #[allow(unused_mut)]
-    let mut registry =
-        tracing_subscriber::registry().with(tracing_subscriber::fmt::layer().pretty());
+    let registry = tracing_subscriber::registry().with(tracing_subscriber::fmt::layer().pretty());
 
     #[cfg(feature = "profile")]
-    {
-        registry = registry.with(tracing_tracy::TracyLayer::new(TracyConfig::default()));
-    }
+    let registry = registry.with(tracing_tracy::TracyLayer::new(TracyConfig::default()));
 
     registry.with(def_filter).init();
 

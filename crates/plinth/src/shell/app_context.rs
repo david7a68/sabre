@@ -51,7 +51,7 @@ impl AppContextBuilder {
             user_handler: handler,
         };
 
-        event_loop.run_app(runtime).unwrap();
+        event_loop.run_app(Box::new(runtime)).unwrap();
     }
 }
 
