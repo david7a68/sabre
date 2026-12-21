@@ -28,8 +28,8 @@ jobs:
       with:
         shared-key: "rust-cache"
 
-    - name: Install wget for Windows
-      run: choco install wget --no-progress
+    - name: Install wget and unzip for typos
+      run: choco install wget unzip --no-progress
 
     # Lints 
     - name: Run typos
