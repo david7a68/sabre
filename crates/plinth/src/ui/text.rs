@@ -108,7 +108,11 @@ impl TextLayoutStorage {
                 let alignment_changed = text.prev_alignment != Some(alignment);
                 let overflow_changed = text.prev_overflow != overflow;
 
-                if text.needs_line_break || width_changed || overflow_changed {
+                if text.needs_line_break || width_changed || alignment_changed || overflow_changed {
+                    // Parley applies the alignment as part of line breaking.
+                    text.layout
+                        .set_alignment(alignment.into(), Default::default());
+
                     match overflow {
                         TextOverflow::Clip => {
                             // Keep text on a single line while still producing drawable line data.
@@ -118,10 +122,7 @@ impl TextLayoutStorage {
                             text.layout.break_all_lines(Some(max_width));
                         }
                     }
-                }
 
-                if text.needs_line_break || width_changed || alignment_changed || overflow_changed {
-                    text.layout.align(alignment.into(), Default::default());
                     text.needs_line_break = false;
                     text.prev_width = max_width;
                     text.prev_alignment = Some(alignment);

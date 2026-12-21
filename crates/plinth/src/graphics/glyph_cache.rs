@@ -157,7 +157,7 @@ fn draw_glyph_run(
     // Resolve properties of the Run
     let font = run.font();
     let font_size = run.font_size();
-    let normalized_coords = run.normalized_coords();
+    let normalized_coords = run.normalized_coords().iter().map(|c| c.to_bits());
 
     // Convert from parley::Font to swash::FontRef. Should always succeed since
     // parley created and owns the `Font`.
